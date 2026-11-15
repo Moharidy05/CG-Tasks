@@ -41,7 +41,7 @@ namespace CGAlgorithms.Algorithms.ConvexHull
                 return;
             }
 
-            // Step 3: Global Collinearity Check (If all points lie on a single line, return the two extremes)
+          
             bool allCollinear = true;
             for (int i = 2; i < uniquePoints.Count; i++)
             {
@@ -58,10 +58,10 @@ namespace CGAlgorithms.Algorithms.ConvexHull
                 return;
             }
 
-            // Step 4: Execute Divide and Conquer
+            
             var rawHull = ComputeHull(uniquePoints);
 
-            // Step 5: Clean up any intermediate collinear points created during the tangent merges
+           
             outPoints = RemoveCollinearPoints(rawHull);
         }
 
@@ -77,7 +77,6 @@ namespace CGAlgorithms.Algorithms.ConvexHull
                 return BruteForceHull(points);
             }
 
-            // Check if all points in this subproblem are collinear
             bool collinear = true;
             for (int i = 2; i < points.Count; i++)
             {
@@ -110,17 +109,17 @@ namespace CGAlgorithms.Algorithms.ConvexHull
             int uL = GetRightmostPoint(leftHull, true);
             int uR = GetLeftmostPoint(rightHull, true);
             
-            // Find Upper Tangent
+        
             while (true)
             {
+            
                 bool changed = false;
-                // Move uL CCW (up)
                 while (n1 > 1 && Orientation(rightHull[uR], leftHull[uL], leftHull[(uL + 1) % n1]) < 0)
                 {
                     uL = (uL + 1) % n1;
                     changed = true;
                 }
-                // Move uR CW (up)
+            
                 while (n2 > 1 && Orientation(leftHull[uL], rightHull[uR], rightHull[(uR - 1 + n2) % n2]) > 0)
                 {
                     uR = (uR - 1 + n2) % n2;
@@ -132,17 +131,17 @@ namespace CGAlgorithms.Algorithms.ConvexHull
             int lL = GetRightmostPoint(leftHull, false);
             int lR = GetLeftmostPoint(rightHull, false);
 
-            // Find Lower Tangent
+           
             while (true)
             {
                 bool changed = false;
-                // Move lL CW (down)
+              
                 while (n1 > 1 && Orientation(rightHull[lR], leftHull[lL], leftHull[(lL - 1 + n1) % n1]) > 0)
                 {
                     lL = (lL - 1 + n1) % n1;
                     changed = true;
                 }
-                // Move lR CCW (down)
+                
                 while (n2 > 1 && Orientation(leftHull[lL], rightHull[lR], rightHull[(lR + 1) % n2]) < 0)
                 {
                     lR = (lR + 1) % n2;
@@ -151,7 +150,7 @@ namespace CGAlgorithms.Algorithms.ConvexHull
                 if (!changed) break;
             }
 
-            // Construct the merged hull
+          
             List<Point> mergedHull = new List<Point>();
             int curr = uL;
             mergedHull.Add(leftHull[curr]);
@@ -177,27 +176,22 @@ namespace CGAlgorithms.Algorithms.ConvexHull
             if (points.Count <= 2) return points;
 
             int orientation = Orientation(points[0], points[1], points[2]);
-            if (orientation > 0) // CCW
+            if (orientation > 0) 
             {
                 return new List<Point> { points[0], points[1], points[2] };
             }
-            else if (orientation < 0) // CW
+            else if (orientation < 0) 
             {
                 return new List<Point> { points[0], points[2], points[1] };
             }
-            else // Collinear
+            else 
             {
-                // Already sorted, so 0 and 2 are the extreme ends
+              
                 return new List<Point> { points[0], points[2] }; 
             }
         }
 
-        // > 0 means CCW (Left turn)
-        // < 0 means CW (Right turn)
-        // == 0 means Collinear
-        // Scale the tolerance with the products in the determinant. This keeps
-        // small-coordinate geometry from being classified as collinear just
-        // because its cross product is numerically small in absolute terms.
+        
         private int Orientation(Point a, Point b, Point c)
         {
             double firstProduct = (b.X - a.X) * (c.Y - a.Y);
@@ -255,7 +249,7 @@ namespace CGAlgorithms.Algorithms.ConvexHull
                 Point curr = hull[i];
                 Point next = hull[(i + 1) % n];
 
-                // If cross product is NOT 0, the point is an actual corner of the convex hull
+               
                 if (Orientation(prev, curr, next) != 0)
                 {
                     result.Add(curr);
